@@ -18,7 +18,8 @@ class AddCourse extends Component {
             description: "",
             published: false,
 
-            submitted: false
+            submitted: false,
+            error: null
         };
     }
 
@@ -42,18 +43,25 @@ class AddCourse extends Component {
 
         CourseDataService.create(data)
             .then(response => {
+                // On success, navigate to the courses list so the new course is visible
+                console.log("Create response:", response.data);
                 this.setState({
                     id: response.data.id,
                     title: response.data.title,
                     description: response.data.description,
                     published: response.data.published,
-
-                    submitted: true
+                    submitted: true,
+                    error: null
+                }, () => {
+                    // If history is available (Route renders this component) navigate to /courses
+                    if (this.props && this.props.history && this.props.history.push) {
+                        this.props.history.push('/courses');
+                    }
                 });
-                console.log(response.data);
             })
             .catch(e => {
-                console.log(e);
+                console.error(e);
+                this.setState({ error: (e.response && e.response.data && e.response.data.message) || e.message || 'Error creating course' });
             });
     }
 
@@ -86,6 +94,11 @@ class AddCourse extends Component {
                     </div>
                 ) : (
                         <div className={classes.form}>
+                            {this.state.error && (
+                                <div style={{ color: 'red', marginBottom: 12 }}>
+                                    {this.state.error}
+                                </div>
+                            )}
                             <div className={classes.textField}>
                                 <TextField
                                     label="Title"

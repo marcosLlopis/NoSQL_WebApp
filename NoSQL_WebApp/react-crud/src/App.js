@@ -3,6 +3,7 @@ import { Switch, Route, Link } from "react-router-dom";
 import "./App.css";
 import { styles } from "./css-common"
 
+
 import AddCourse from "./components/add-course.component";
 import Course from "./components/course.component";
 import CoursesList from "./components/courses-list.component";

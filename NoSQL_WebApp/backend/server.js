@@ -3,8 +3,9 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 const app = express();
 
-// Permite llamadas del front (CRA usa 3000)
-app.use(cors({ origin: "http://localhost:3000" }));
+// Permite llamadas del front (en desarrollo permitimos todas las origin)
+// Si prefieres restringir a un puerto específico, cambia a: cors({ origin: 'http://localhost:3000' })
+app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
